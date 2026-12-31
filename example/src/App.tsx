@@ -11,7 +11,9 @@ export default function App() {
   const [scannedValue, setScannedValue] = useState<string | undefined>();
 
   useEffect(() => {
-    const eventEmitter = new NativeEventEmitter(NativeModules.DatalogicIntegration);
+    const eventEmitter = new NativeEventEmitter<Record<string, [{ scannedValue: string }]>>(
+      NativeModules.DatalogicIntegration
+    );
     let eventListener = eventEmitter.addListener(getEventBarcodeValueScanned(), (event) => {
       setScannedValue(event.scannedValue);
     });
